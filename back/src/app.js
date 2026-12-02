@@ -1,6 +1,7 @@
 import dotenv from 'dotenv';
 import express from 'express';
 import { connectDB } from './config/db.js';
+import patientRouter from './api/patient/index.js';
 
 dotenv.config();
 
@@ -20,12 +21,8 @@ const port = process.env.PORT ?? 5000;
 app.use(express.static('public'));
 app.use(express.json());
 
-// ---------------------------------------------------------------------------
 // Routes mount here — above errHandler, which is what lets their errors reach it.
-// ---------------------------------------------------------------------------
-
-// Error handlers must be registered AFTER every route. Express walks middleware in
-// registration order, so a route mounted below this line would never reach it.
+app.use('/api/patient', patientRouter);
 app.use(errHandler);
 
 await connectDB(process.env.MONGODB_URI);
